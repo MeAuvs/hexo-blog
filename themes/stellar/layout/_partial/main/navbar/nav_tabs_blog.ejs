@@ -1,0 +1,26 @@
+<%
+function layoutDiv() {
+  var el = '';
+  el += '<div class="navbar top">';
+  el += '<div class="navbar-blur">';
+  el += '<div class="navbar-container">';
+  el += '<div class="nav-flex" style="display:grid;grid-template-columns:auto 1fr auto;align-items:center;width:100%">';
+  // 左侧头像
+  el += '<div class="nav-avatar"><img class="nav-avatar-img" src="https://meauv.oss-cn-beijing.aliyuncs.com/img/20250704171432220.png" alt="avatar" /></div>';
+  // 中间按钮
+  el += '<nav class="post" style="display:flex;gap:1rem;justify-content:center;width:100%">';
+  el += '<a href="/"' + (is_home() ? ' class="active"' : '') + '><span>主页</span></a>';
+  el += '<a href="/note/"' + (page.layout === "note" ? ' class="active"' : '') + '><span>微语</span></a>';
+  el += '<a href="/about/"' + (page.layout === "about" ? ' class="active"' : '') + '><span>关于</span></a>';
+  el += '</nav>';
+  // 右侧占位
+  el += '<div style="width:32px"></div>';
+  el += '</div>'; // nav-flex
+  el += '</div>';
+  el += '</div>';
+  el += '</div>';
+  return el;
+}
+%>
+
+<%- layoutDiv() %>

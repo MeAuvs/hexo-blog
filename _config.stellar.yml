@@ -1,0 +1,8 @@
+inject:
+  head:
+    - <link rel="stylesheet" href="/css/custom.css">
+  script:
+
+style:
+  font-family:
+    body: 'MyCustomFont, system-ui, "Microsoft Yahei", "Segoe UI", Arial, sans-serif'

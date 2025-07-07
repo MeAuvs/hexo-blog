@@ -1,0 +1,77 @@
+<%
+
+const wiki = theme.wiki.tree[page.wiki]
+const topic = theme.topic.tree[page.topic]
+const notebook = theme.notebooks.tree[page.notebook]
+
+if (page.rightbar == null) {
+  const { site_tree } = theme
+  var sidebar
+  if (is_home()) {
+    sidebar = site_tree.home.rightbar
+  } else if (page.layout === 'notebooks') {
+    // 笔记本列表页
+    sidebar = site_tree.notebooks.rightbar
+  } else if (page.layout === 'notes') {
+    // 笔记列表页
+    sidebar = notebook ? notebook.rightbar : site_tree.notes.rightbar
+  } else if (notebook) {
+    // 笔记本文章内页
+    sidebar = page.rightbar ?? notebook.note_rightbar
+  } else if (is_category() || is_tag() || is_archive() || ['categories', 'tags', 'archives'].includes(page.layout)) {
+    sidebar = site_tree.index_blog.rightbar
+  } else if (page.layout === 'index_topic') {
+    // 专栏列表页等同于博客列表页
+    sidebar = site_tree.index_blog.rightbar
+  } else if (page.topic?.length > 0) {
+    // 专栏文章内页等同于普通文章内页
+    sidebar = site_tree.post.rightbar
+  } else if (page.layout === 'index_wiki') {
+    sidebar = site_tree.index_wiki.rightbar
+  } else if (page.wiki?.length > 0) {
+    sidebar = site_tree.wiki.rightbar
+  } else if (page.layout === '404') {
+    sidebar = site_tree.error_page.rightbar
+  } else if (page.layout === 'page') {
+    sidebar = site_tree.page.rightbar
+  } else if (page.layout === 'post') {
+    sidebar = site_tree.post.rightbar
+  } else if (page.layout == null) {
+    sidebar = site_tree.page.rightbar
+  } else {
+    sidebar = []
+  }
+
+  if (topic?.rightbar) {
+    sidebar = topic.rightbar
+  }
+  if (wiki?.rightbar) {
+    sidebar = wiki.rightbar
+  }
+
+  page.rightbar = sidebar
+}
+
+
+// parse array string
+if (typeof page.rightbar == 'string') {
+  page.rightbar = page.rightbar.replace(/ /g, '').split(',');
+}
+
+// 只渲染 TOC 目录部件
+function renderTOC() {
+  if (!page.rightbar) return ''
+  let tocWidget = null
+  if (Array.isArray(page.rightbar)) {
+    tocWidget = page.rightbar.find(w => (typeof w === 'string' && w === 'toc') || (typeof w === 'object' && (w.override === 'toc' || w.layout === 'toc')))
+  } else if (typeof page.rightbar === 'string' && page.rightbar === 'toc') {
+    tocWidget = 'toc'
+      }
+  if (tocWidget) {
+    return partial('../widgets/toc', {item: {}})
+  }
+    return ''
+}
+
+%>
+<%- renderTOC() %>
